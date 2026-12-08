@@ -41,17 +41,17 @@ author_profile: true
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-  // ------------------------------------------------------------------
-  // EDIT HERE
-  // route: the walking path, as [latitude, longitude] points, in order.
-  // stops: key points along the way. photo is a file in images/ (or null).
-  // To get coordinates: open the page with #draw at the end of the address,
-  // then click the map; each click shows that point's coordinates.
-  // ------------------------------------------------------------------
+  /* ------------------------------------------------------------------ */
+  /* EDIT HERE */
+  /* route: the walking path, as [latitude, longitude] points, in order. */
+  /* stops: key points along the way. photo is a file in images/ (or null). */
+  /* To get coordinates: open the page with #draw at the end of the address, */
+  /* then click the map; each click shows that point's coordinates. */
+  /* ------------------------------------------------------------------ */
 
-  // Walking path from the bus loop to Clearihue, traced from Ali's sketch.
+  /* Walking path from the bus loop to Clearihue, traced from Ali's sketch. */
   const route = [
-    [48.466181, -123.309160], // start, from Ali's Google Maps link
+    [48.466181, -123.309160], /* start, from Ali's Google Maps link */
     [48.46603, -123.30934],
     [48.46590, -123.30948],
     [48.46571, -123.30944],
@@ -70,35 +70,35 @@ author_profile: true
     { at: [48.46391, -123.31087], title: "Breezeway between A and B wings", text: "Walk into the breezeway, then turn left into B wing. Take the stairs down to the basement: Room B007.", photo: "breezeway-gemini.jpg" },
   ];
 
-  const building = [48.46436, -123.30992]; // Clearihue Building, from OpenStreetMap
+  const building = [48.46436, -123.30992]; /* Clearihue Building, from OpenStreetMap */
 
-  // ------------------------------------------------------------------
+  /* ------------------------------------------------------------------ */
 
   const map = L.map("map", { scrollWheelZoom: false, zoomSnap: 0.25 });
   map.fitBounds(route, { padding: [50, 50] });
-  // Esri street map (free, no key), turned grey and dark by CSS (see .leaflet-tile-pane in style.css)
+  /* Esri street map (free, no key), turned grey and dark by CSS (see .leaflet-tile-pane in style.css) */
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
     maxZoom: 19,
     attribution: 'Tiles &copy; Esri',
   }).addTo(map);
 
-  // Path line
+  /* Path line */
   L.polyline(route, { color: "#005493", weight: 4, dashArray: "8 8" }).addTo(map);
 
-  // Arrowheads at the middle of each segment, pointing along the path
+  /* Arrowheads at the middle of each segment, pointing along the path */
   const arrow = deg => L.divIcon({ className: "arrow", html: `<div style="transform: rotate(${deg}deg)">&#9650;</div>`, iconSize: [22, 22] });
   for (let i = 0; i < route.length - 1; i++) {
     const [a, b] = [route[i], route[i + 1]];
-    if (map.distance(a, b) < 25) continue; // no arrow on very short pieces (it would cover a pin)
+    if (map.distance(a, b) < 25) continue; /* no arrow on very short pieces (it would cover a pin) */
     const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
     const deg = Math.atan2((b[1] - a[1]) * Math.cos(a[0] * Math.PI / 180), b[0] - a[0]) * 180 / Math.PI;
     L.marker(mid, { icon: arrow(deg), interactive: false }).addTo(map);
   }
 
-  // Destination
+  /* Destination */
 
 
-  // Key points with photos, and the numbered list under the map
+  /* Key points with photos, and the numbered list under the map */
   const list = document.getElementById("steps");
   stops.forEach((s, i) => {
     const html = `<b>${i + 1}. ${s.title}</b><br>${s.text}` + (s.photo ? `<br><img src="/defense/images/${s.photo}" alt="${s.title}">` : "");
@@ -110,7 +110,7 @@ author_profile: true
     list.appendChild(li);
   });
 
-  // Coordinate helper: open with #draw and click the map
+  /* Coordinate helper: open with #draw and click the map */
   if (location.hash === "#draw") {
     map.on("click", e => {
       const c = `[${e.latlng.lat.toFixed(5)}, ${e.latlng.lng.toFixed(5)}]`;
