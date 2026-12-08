@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ali's PhD Dissertation Defense</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="card">
+
+  <h1>Hi, this is Ali's PhD Dissertation Defense!</h1>
+
+  <h3>Information</h3>
+  <dl>
+    <dt>Location</dt><dd>UVic, Clearihue Building, Room B007 (B wing basement)</dd>
+    <dt>Time</dt><dd>11 am to 2 pm</dd>
+    <dt>Zoom</dt><dd><a href="https://uvic.zoom.us/j/88923835748" target="_blank" rel="noopener">uvic.zoom.us/j/88923835748</a></dd>
+  </dl>
+
+  <h3>How to get there</h3>
+  <div id="map"></div>
+  <p class="hint">Click a pin to see a photo of that spot.</p>
+  <ol id="steps"></ol>
+
+  <h3>After the defence</h3>
+  <p>We'll head to the Grad House Restaurant at UVic for beer, fries and appetizers. Everyone is welcome (pay your own).</p>
+
+  <h3>About the thesis</h3>
+  <p>In prediction with expert advice, an algorithm makes a decision in each round by combining the advice of several experts, and then sees the loss of each expert. We typically measure the success of an algorithm by its regret, the difference between the cumulative loss of the algorithm and that of the best expert in hindsight. The goal is to design algorithms that provably achieve low regret even in the worst case. However, in many applications, a worst-case regret guarantee is not enough: in addition to obtaining low regret, the algorithm must provably satisfy an additional property...</p>
+
+  <h3>Ali's message</h3>
+  <p>Thanks for coming. Also, if you are busy and can't make it, no worries at all.<br><br>Cheers,<br>Ali<br><br>If you can't find the room, call or text me: <a href="tel:+12508808750">250-880-8750</a></p>
+
+</div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  // ------------------------------------------------------------------
+  // EDIT HERE
+  // route: the walking path, as [latitude, longitude] points, in order.
+  // stops: key points along the way. photo is a file in images/ (or null).
+  // To get coordinates: open the page with #draw at the end of the address,
+  // then click the map; each click shows that point's coordinates.
+  // ------------------------------------------------------------------
+
+  // Walking path from the bus loop to Clearihue, traced from Ali's sketch.
+  const route = [
+    [48.466181, -123.309160], // start, from Ali's Google Maps link
+    [48.46603, -123.30934],
+    [48.46590, -123.30948],
+    [48.46571, -123.30944],
+    [48.46552, -123.30934],
+    [48.46522, -123.30938],
+    [48.46486, -123.30911],
+    [48.46464, -123.30933],
+    [48.46437, -123.30951],
+    [48.46389, -123.30948],
+    [48.46386, -123.31087],
+    [48.46391, -123.31087],
+  ];
+
+  const stops = [
+    { at: [48.466181, -123.309160], title: "Bus loop", text: "Start at the UVic bus loop. Parking is usually available near here.", photo: "bus-loop.jpg" },
+    { at: [48.46391, -123.31087], title: "Breezeway between A and B wings", text: "Walk into the breezeway, then turn left into B wing. Take the stairs down to the basement: Room B007.", photo: "breezeway-gemini.jpg" },
+  ];
+
+  const building = [48.46436, -123.30992]; // Clearihue Building, from OpenStreetMap
+
+  // ------------------------------------------------------------------
+
+  const map = L.map("map", { scrollWheelZoom: false, zoomSnap: 0.25 });
+  map.fitBounds(route, { padding: [50, 50] });
+  // Esri street map (free, no key), turned grey and dark by CSS (see .leaflet-tile-pane in style.css)
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 19,
+    attribution: 'Tiles &copy; Esri',
+  }).addTo(map);
+
+  // Path line
+  L.polyline(route, { color: "#005493", weight: 4, dashArray: "8 8" }).addTo(map);
+
+  // Arrowheads at the middle of each segment, pointing along the path
+  const arrow = deg => L.divIcon({ className: "arrow", html: `<div style="transform: rotate(${deg}deg)">&#9650;</div>`, iconSize: [22, 22] });
+  for (let i = 0; i < route.length - 1; i++) {
+    const [a, b] = [route[i], route[i + 1]];
+    if (map.distance(a, b) < 25) continue; // no arrow on very short pieces (it would cover a pin)
+    const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const deg = Math.atan2((b[1] - a[1]) * Math.cos(a[0] * Math.PI / 180), b[0] - a[0]) * 180 / Math.PI;
+    L.marker(mid, { icon: arrow(deg), interactive: false }).addTo(map);
+  }
+
+  // Destination
+
+
+  // Key points with photos, and the numbered list under the map
+  const list = document.getElementById("steps");
+  stops.forEach((s, i) => {
+    const html = `<b>${i + 1}. ${s.title}</b><br>${s.text}` + (s.photo ? `<br><img src="images/${s.photo}" alt="${s.title}">` : "");
+    const pin = L.marker(s.at, { icon: L.divIcon({ className: "pin", html: i + 1, iconSize: [24, 24] }) })
+      .addTo(map).bindPopup(html, { maxWidth: 260 });
+    const li = document.createElement("li");
+    li.innerHTML = `<b>${s.title}.</b> ${s.text}` + (s.photo ? `<img class="step-photo" src="images/${s.photo}" alt="${s.title}">` : "");
+    li.onclick = () => { map.setView(s.at, 18); pin.openPopup(); };
+    list.appendChild(li);
+  });
+
+  // Coordinate helper: open with #draw and click the map
+  if (location.hash === "#draw") {
+    map.on("click", e => {
+      const c = `[${e.latlng.lat.toFixed(5)}, ${e.latlng.lng.toFixed(5)}]`;
+      L.popup().setLatLng(e.latlng).setContent(c).openOn(map);
+      console.log(c);
+    });
+  }
+</script>
+</body>
+</html>

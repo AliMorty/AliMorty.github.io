@@ -1,0 +1,99 @@
+/* Style follows the More Tea Community site: Playfair Display headings,
+   Cormorant Garamond text, Lato labels. Colours: UVic-style blue, white and gold. */
+:root {
+  /* UVic-style colours: dark blue, UVic blue, gold, white */
+  --navy:       #002754;
+  --blue:       #005493;
+  --gold:       #f5aa1c;
+  --white:      #ffffff;
+  --pale:       #eef3f8;
+  --border:     #d5e0eb;
+  --text:       #1b2633;
+  --text-light: #5a6b7d;
+  --radius:     14px;
+  --shadow:     0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--text);
+  font: 500 1.15rem/1.6 "Calisto MT", "Cormorant Garamond", Georgia, serif; /* same text font as the tea site; Cormorant if Calisto MT is not installed */
+  font-variant-numeric: lining-nums; /* "B007" not "Boo7" */
+}
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 44px;
+}
+
+h1 {
+  font-family: "Calisto MT", "Playfair Display", Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-family: Lato, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--blue);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  margin: 32px 0 14px;
+}
+
+dl { display: grid; grid-template-columns: 90px 1fr; gap: 6px 12px; margin: 0; }
+dt { color: var(--text-light); font: 0.85rem/1.9 Lato, Arial, sans-serif; }
+dd { margin: 0; font-weight: 600; }
+
+a { color: var(--blue); text-decoration-color: var(--gold); }
+a:hover { color: var(--gold); }
+
+#map { height: 380px; border: 1px solid var(--border); border-radius: 10px; }
+
+.hint { color: var(--text-light); font-size: 1rem; font-style: italic; margin: 8px 0 12px; }
+
+ol { padding-left: 1.3em; }
+ol li { margin-bottom: 8px; cursor: pointer; }
+ol li:hover { color: var(--blue); }
+
+.note {
+  background: var(--pale);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin: 36px 0 0;
+}
+
+/* map pieces */
+.pin {
+  background: var(--blue); color: var(--white); border-radius: 50%;
+  font: bold 13px/24px Lato, sans-serif; text-align: center;
+  box-shadow: 0 0 0 2px var(--white);
+}
+.arrow { color: var(--blue); font-size: 20px; line-height: 22px; text-shadow: 0 0 3px var(--white); text-align: center; }
+.leaflet-popup-content { font: 1rem/1.4 "Cormorant Garamond", Georgia, serif; font-variant-numeric: lining-nums; }
+.leaflet-popup-content img { width: 100%; border-radius: 6px; margin-top: 6px; }
+.leaflet-container { background: var(--pale); }
+/* soft grey map so the blue route stands out */
+.leaflet-tile-pane { filter: grayscale(1) brightness(1.04) contrast(0.9); }
+
+@media (max-width: 560px) {
+  .card { padding: 28px 22px; }
+  dl { grid-template-columns: 72px 1fr; }
+}
+
+/* photo shown under its step on the main page */
+.step-photo { display: block; width: 100%; border-radius: 10px; margin: 10px 0 6px; border: 1px solid var(--border); }
