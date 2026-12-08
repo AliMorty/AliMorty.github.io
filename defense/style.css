@@ -1,6 +1,7 @@
 /* Style follows the More Tea Community site: Playfair Display headings,
-   Cormorant Garamond text, Lato labels. Colours: UVic-style blue, white and gold. */
-:root {
+   Cormorant Garamond text, Lato labels. Colours: UVic-style blue, white and gold.
+   Every rule is scoped to .defense so the rest of the website is not affected. */
+.defense {
   /* UVic-style colours: dark blue, UVic blue, gold, white */
   --navy:       #002754;
   --blue:       #005493;
@@ -11,29 +12,25 @@
   --text:       #1b2633;
   --text-light: #5a6b7d;
   --radius:     14px;
-  --shadow:     0 8px 32px rgba(0, 0, 0, 0.25);
-}
+  --shadow:     0 4px 18px rgba(0, 39, 84, 0.12);
 
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--navy);
   color: var(--text);
   font: 500 1.15rem/1.6 "Calisto MT", "Cormorant Garamond", Georgia, serif; /* same text font as the tea site; Cormorant if Calisto MT is not installed */
   font-variant-numeric: lining-nums; /* "B007" not "Boo7" */
 }
 
-.wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+.defense * { box-sizing: border-box; }
 
-.card {
+.defense .card {
   background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--navy);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 40px 44px;
+  padding: 36px 40px;
 }
 
-h1 {
+.defense h1 {
   font-family: "Calisto MT", "Playfair Display", Georgia, serif;
   font-size: 1.8rem;
   font-weight: 700;
@@ -42,7 +39,7 @@ h1 {
   margin: 0 0 8px;
 }
 
-h3 {
+.defense h3 {
   font-family: Lato, "Helvetica Neue", Arial, sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
@@ -54,22 +51,24 @@ h3 {
   margin: 32px 0 14px;
 }
 
-dl { display: grid; grid-template-columns: 90px 1fr; gap: 6px 12px; margin: 0; }
-dt { color: var(--text-light); font: 0.85rem/1.9 Lato, Arial, sans-serif; }
-dd { margin: 0; font-weight: 600; }
+.defense p { margin: 0 0 1em; }
 
-a { color: var(--blue); text-decoration-color: var(--gold); }
-a:hover { color: var(--gold); }
+.defense dl { display: grid; grid-template-columns: 90px 1fr; gap: 6px 12px; margin: 0; }
+.defense dt { color: var(--text-light); font: 0.85rem/1.9 Lato, Arial, sans-serif; margin: 0; }
+.defense dd { margin: 0; font-weight: 600; }
 
-#map { height: 380px; border: 1px solid var(--border); border-radius: 10px; }
+.defense a { color: var(--blue); text-decoration-color: var(--gold); }
+.defense a:hover { color: var(--gold); }
 
-.hint { color: var(--text-light); font-size: 1rem; font-style: italic; margin: 8px 0 12px; }
+.defense #map { height: 380px; border: 1px solid var(--border); border-radius: 10px; }
 
-ol { padding-left: 1.3em; }
-ol li { margin-bottom: 8px; cursor: pointer; }
-ol li:hover { color: var(--blue); }
+.defense .hint { color: var(--text-light); font-size: 1rem; font-style: italic; margin: 8px 0 12px; }
 
-.note {
+.defense ol { padding-left: 1.3em; }
+.defense ol li { margin-bottom: 8px; cursor: pointer; }
+.defense ol li:hover { color: var(--blue); }
+
+.defense .note {
   background: var(--pale);
   border-left: 3px solid var(--gold);
   border-radius: 0 8px 8px 0;
@@ -78,22 +77,22 @@ ol li:hover { color: var(--blue); }
 }
 
 /* map pieces */
-.pin {
+.defense .pin {
   background: var(--blue); color: var(--white); border-radius: 50%;
   font: bold 13px/24px Lato, sans-serif; text-align: center;
   box-shadow: 0 0 0 2px var(--white);
 }
-.arrow { color: var(--blue); font-size: 20px; line-height: 22px; text-shadow: 0 0 3px var(--white); text-align: center; }
-.leaflet-popup-content { font: 1rem/1.4 "Cormorant Garamond", Georgia, serif; font-variant-numeric: lining-nums; }
-.leaflet-popup-content img { width: 100%; border-radius: 6px; margin-top: 6px; }
-.leaflet-container { background: var(--pale); }
+.defense .arrow { color: var(--blue); font-size: 20px; line-height: 22px; text-shadow: 0 0 3px var(--white); text-align: center; }
+.defense .leaflet-popup-content { font: 1rem/1.4 "Cormorant Garamond", Georgia, serif; font-variant-numeric: lining-nums; }
+.defense .leaflet-popup-content img { width: 100%; border-radius: 6px; margin-top: 6px; }
+.defense .leaflet-container { background: var(--pale); }
 /* soft grey map so the blue route stands out */
-.leaflet-tile-pane { filter: grayscale(1) brightness(1.04) contrast(0.9); }
+.defense .leaflet-tile-pane { filter: grayscale(1) brightness(1.04) contrast(0.9); }
 
 @media (max-width: 560px) {
-  .card { padding: 28px 22px; }
-  dl { grid-template-columns: 72px 1fr; }
+  .defense .card { padding: 24px 18px; }
+  .defense dl { grid-template-columns: 72px 1fr; }
 }
 
 /* photo shown under its step on the main page */
-.step-photo { display: block; width: 100%; border-radius: 10px; margin: 10px 0 6px; border: 1px solid var(--border); }
+.defense .step-photo { display: block; width: 100%; border-radius: 10px; margin: 10px 0 6px; border: 1px solid var(--border); }
