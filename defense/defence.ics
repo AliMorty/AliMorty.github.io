@@ -8,6 +8,7 @@ DTSTART:20261210T180000Z
 DTEND:20261210T210000Z
 SUMMARY:Ali's PhD Dissertation Defense
 LOCATION:Clearihue Building\, Room B017 (B wing basement)\, University of Victoria
-DESCRIPTION:Zoom: https://uvic.zoom.us/j/88923835748
+DESCRIPTION:Zoom: https://uvic.zoom.us/j/88923835748\nWebsite: https://alim
+ orty.github.io/defense/
 END:VEVENT
 END:VCALENDAR
