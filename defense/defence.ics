@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ali//Defense//EN
+BEGIN:VEVENT
+UID:ali-phd-defense-20261210@alimorty.github.io
+DTSTAMP:20261209T000000Z
+DTSTART:20261210T180000Z
+DTEND:20261210T210000Z
+SUMMARY:Ali's PhD Dissertation Defense
+LOCATION:Clearihue Building\, Room B017 (B wing basement)\, University of Victoria
+DESCRIPTION:Zoom: https://uvic.zoom.us/j/88923835748
+END:VEVENT
+END:VCALENDAR

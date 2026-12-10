@@ -53,7 +53,7 @@
 
 .defense p { margin: 0 0 1em; }
 
-.defense dl { display: grid; grid-template-columns: 90px 1fr; gap: 6px 12px; margin: 0; }
+.defense dl { display: grid; grid-template-columns: 112px 1fr; gap: 6px 12px; margin: 0; }
 .defense dt { color: var(--text-light); font: 0.85rem/1.9 Lato, Arial, sans-serif; margin: 0; }
 .defense dd { margin: 0; font: inherit; font-weight: 600; } /* override the theme's sans-serif dd */
 
